@@ -32,6 +32,14 @@
 #include <time.h>
 #include <unistd.h>
 
+/* The child reports exec/chdir failures through a CLOEXEC pipe. write(2)
+ * is marked warn_unused_result under fortify, so record and discard the
+ * result explicitly; the child exits immediately afterwards either way. */
+static void report_failure(int fd, int e) {
+    ssize_t ignored = write(fd, &e, sizeof e);
+    (void)ignored;
+}
+
 /* ------------------------------------------------------------------ */
 /* small helpers                                                       */
 /* ------------------------------------------------------------------ */
@@ -250,7 +258,7 @@ int mzs_exec_command(const char *command, const char *cwd,
             close(err_pipe[1]);
         if (cwd && chdir(cwd) != 0) {
             int e = errno;
-            write(report[1], &e, sizeof e);
+            report_failure(report[1], e);
             _exit(127);
         }
         if (use_shell)
@@ -259,7 +267,7 @@ int mzs_exec_command(const char *command, const char *cwd,
             execvp(argv[0], (char *const *)argv);
         /* exec failed: report errno through the CLOEXEC pipe */
         int e = errno;
-        write(report[1], &e, sizeof e);
+        report_failure(report[1], e);
         _exit(127);
     }
 
@@ -554,7 +562,7 @@ long mzs_proc_spawn(const char *program, const char *const *argv,
             close(pipefd[1]);
         execvp(program, (char *const *)argv);
         int e = errno;
-        write(report[1], &e, sizeof e);
+        report_failure(report[1], e);
         _exit(127);
     }
     close(pipefd[1]);
