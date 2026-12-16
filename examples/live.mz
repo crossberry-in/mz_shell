@@ -1,0 +1,41 @@
+# live.mz - live development mode for the MZX binary module.
+#
+# Requires the binary module:  mz i github:crossberry-in/mz_shell
+#
+# Watches a source directory with the polling watcher, reruns a command on
+# every change, and prints added/removed/changed lines with ANSI colors.
+# Stop with Ctrl+C; mz_module_shutdown() stops the watcher thread and
+# cleans up every spawned child at process exit.
+
+import shell
+
+echo("== mz_shell live mode ==")
+echo(shell.color("watching ./src for changes - Ctrl+C stops", "yellow"))
+
+let watch_id = shell.watch("./src")
+echo("watch id: " + string(watch_id.id))
+
+let last_output = ""
+
+# poll_watches() drains the event queue; see docs/api.md for the event
+# vocabulary (created | modified | deleted | renamed | moved).
+# A real loop runs until Ctrl+C; this example caps at 5 rounds.
+let round = 0
+while round < 5 {
+    let poll = shell.poll_watches()
+    if poll.count > 0 {
+        let run = shell.exec_in("./src", "mz run app.mz")
+        echo("--- rebuild after " + string(poll.count) + " event(s) ---")
+        if run.success == true {
+            echo(shell.color("build ok (" + string(run.duration) + "ms)", "green"))
+        } else {
+            echo(shell.color("build failed:", "red"))
+            echo(run.stderr)
+        }
+    }
+    round += 1
+}
+
+shell.unwatch(watch_id.id)
+echo("watch stopped cleanly")
+echo("== live mode complete ==")

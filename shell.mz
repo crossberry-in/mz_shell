@@ -1,0 +1,334 @@
+# mz_shell - system access and shell automation for Mozhi.
+#
+# This file is the SOURCE-form public entry point (`import shell`).
+#
+# The full mz_shell API is delivered as a prebuilt MZX binary module:
+#
+#     mz i github:crossberry-in/mz_shell
+#
+# The binary module implements every function natively (C core + C++
+# search/watcher engines + optional Rust search backend). A source install
+# cannot execute programs or touch the filesystem - the Mozhi interpreter
+# has no OS builtins to build on - so the OS-bound functions here return
+# the structured guidance error below instead of pretending. The pure
+# functions (error codes, path text, terminal strings) work everywhere and
+# are tested by tests/shell.test.mz.
+#
+# Conventions kept identical to the binary module:
+#   - fallible functions return {ok: true, ...} or
+#     {ok: false, error, code, operation, hint};
+#   - predicates return plain booleans;
+#   - nothing ever aborts, prints, or escalates privileges.
+
+# ---------------------------------------------------------------------------
+# version() -> string
+# Identity, version and delivery form of the package that was imported.
+# ---------------------------------------------------------------------------
+pub fn version() {
+    return "mz-shell 0.1.0 (source package; OS operations need the MZX binary module)"
+}
+
+# ---------------------------------------------------------------------------
+# error_codes() -> map of stable codes to descriptions (SHELL001..SHELL012)
+# The binary module reports the same codes in result maps' "code" field.
+# ---------------------------------------------------------------------------
+pub fn error_codes() {
+    return {
+        SHELL001: "command not found",
+        SHELL002: "permission denied",
+        SHELL003: "file not found",
+        SHELL004: "invalid path",
+        SHELL005: "execution timeout",
+        SHELL006: "process failure",
+        SHELL007: "file operation failure",
+        SHELL008: "invalid arguments",
+        SHELL009: "unsupported platform",
+        SHELL010: "watcher failure",
+        SHELL011: "resource unavailable",
+        SHELL012: "security policy violation"
+    }
+}
+
+# ---------------------------------------------------------------------------
+# error(code) -> {ok: true, code, description, hint}
+# Structured lookup for the stable error codes.
+# ---------------------------------------------------------------------------
+pub fn error(code) {
+    let codes = error_codes()
+    if typeof(code) != "string" {
+        return {
+            ok: false,
+            error: "error: code must be a string, got " + typeof(code),
+            code: "SHELL008",
+            operation: "error",
+            hint: "pass one of the keys of shell.error_codes()"
+        }
+    }
+    let description = codes[code]
+    if description == null {
+        return {
+            ok: false,
+            error: "error: unknown code '" + code + "'",
+            code: "SHELL008",
+            operation: "error",
+            hint: "pass one of the keys of shell.error_codes()"
+        }
+    }
+    return { ok: true, code: code, description: description, hint: "see docs/api.md" }
+}
+
+# ---------------------------------------------------------------------------
+# os_not_available(fn) -> the structured guidance error used by every
+# OS-bound function in a source install.
+# ---------------------------------------------------------------------------
+fn os_not_available(fn_name) {
+    return {
+        ok: false,
+        error: fn_name + ": OS operations need the MZX binary module",
+        code: "SHELL009",
+        operation: fn_name,
+        hint: "install the binary module: mz i github:crossberry-in/mz_shell"
+    }
+}
+
+# ---------------------------------------------------------------------------
+# Shell execution (OS-bound in source form)
+# ---------------------------------------------------------------------------
+pub fn exec(command) {
+    if typeof(command) != "string" {
+        return { ok: false, error: "exec: command must be a string, got " + typeof(command), code: "SHELL008", operation: "exec", hint: "pass the command line as a string" }
+    }
+    return os_not_available("exec")
+}
+
+pub fn exec_timeout(command, seconds) {
+    if typeof(command) != "string" {
+        return { ok: false, error: "exec_timeout: command must be a string, got " + typeof(command), code: "SHELL008", operation: "exec_timeout", hint: "pass the command line as a string" }
+    }
+    if typeof(seconds) != "int" {
+        return { ok: false, error: "exec_timeout: seconds must be an int, got " + typeof(seconds), code: "SHELL008", operation: "exec_timeout", hint: "pass the timeout in whole seconds" }
+    }
+    return os_not_available("exec_timeout")
+}
+
+pub fn exec_in(directory, command) {
+    if typeof(directory) != "string" {
+        return { ok: false, error: "exec_in: directory must be a string, got " + typeof(directory), code: "SHELL008", operation: "exec_in", hint: "pass the working directory as a string" }
+    }
+    if typeof(command) != "string" {
+        return { ok: false, error: "exec_in: command must be a string, got " + typeof(command), code: "SHELL008", operation: "exec_in", hint: "pass the command line as a string" }
+    }
+    return os_not_available("exec_in")
+}
+
+pub fn exec_args(program, arguments) {
+    if typeof(program) != "string" {
+        return { ok: false, error: "exec_args: program must be a string, got " + typeof(program), code: "SHELL008", operation: "exec_args", hint: "pass the program name as a string" }
+    }
+    if typeof(arguments) != "array" {
+        return { ok: false, error: "exec_args: arguments must be an array of strings, got " + typeof(arguments), code: "SHELL008", operation: "exec_args", hint: "pass the arguments as an array" }
+    }
+    return os_not_available("exec_args")
+}
+
+pub fn shell_available() {
+    return false
+}
+
+pub fn command_exists(name) {
+    if typeof(name) != "string" {
+        return false
+    }
+    return false
+}
+
+# ---------------------------------------------------------------------------
+# Filesystem (OS-bound in source form; the pure path helpers below work)
+# ---------------------------------------------------------------------------
+pub fn read(path) {
+    if typeof(path) != "string" {
+        return { ok: false, error: "read: path must be a string, got " + typeof(path), code: "SHELL008", operation: "read", hint: "pass a string path" }
+    }
+    return os_not_available("read")
+}
+
+pub fn write(path, content) {
+    if typeof(path) != "string" {
+        return { ok: false, error: "write: path must be a string, got " + typeof(path), code: "SHELL008", operation: "write", hint: "pass a string path" }
+    }
+    if typeof(content) != "string" {
+        return { ok: false, error: "write: content must be a string, got " + typeof(content), code: "SHELL008", operation: "write", hint: "pass the file content as a string" }
+    }
+    return os_not_available("write")
+}
+
+pub fn list(path) {
+    if typeof(path) != "string" {
+        return { ok: false, error: "list: path must be a string, got " + typeof(path), code: "SHELL008", operation: "list", hint: "pass a string path" }
+    }
+    return os_not_available("list")
+}
+
+pub fn exists(path) {
+    if typeof(path) != "string" {
+        return false
+    }
+    return false
+}
+
+# ---------------------------------------------------------------------------
+# basename(path) -> string (pure)
+# Everything after the last '/', with trailing slashes ignored.
+# ---------------------------------------------------------------------------
+pub fn basename(path) {
+    if typeof(path) != "string" {
+        return { ok: false, error: "basename: path must be a string, got " + typeof(path), code: "SHELL008", operation: "basename", hint: "pass a string path" }
+    }
+    let end = path.length()
+    while end > 1 {
+        let c = ord(path.slice(end - 1, end))
+        if c != 47 {
+            break
+        }
+        end -= 1
+    }
+    let start = end
+    while start > 0 {
+        let c = ord(path.slice(start - 1, start))
+        if c == 47 {
+            break
+        }
+        start -= 1
+    }
+    if end == start {
+        if ord(path.slice(0, 1)) == 47 {
+            return "/"
+        }
+        return path
+    }
+    return path.slice(start, end)
+}
+
+# ---------------------------------------------------------------------------
+# dirname(path) -> string (pure)
+# Everything before the last '/'; "." when the path has no directory part.
+# ---------------------------------------------------------------------------
+pub fn dirname(path) {
+    if typeof(path) != "string" {
+        return { ok: false, error: "dirname: path must be a string, got " + typeof(path), code: "SHELL008", operation: "dirname", hint: "pass a string path" }
+    }
+    let end = path.length()
+    while end > 1 {
+        let c = ord(path.slice(end - 1, end))
+        if c != 47 {
+            break
+        }
+        end -= 1
+    }
+    let cut = end
+    while cut > 0 {
+        let c = ord(path.slice(cut - 1, cut))
+        if c == 47 {
+            break
+        }
+        cut -= 1
+    }
+    if cut == 0 {
+        return "."
+    }
+    while cut > 1 {
+        let c = ord(path.slice(cut - 1, cut))
+        if c != 47 {
+            break
+        }
+        cut -= 1
+    }
+    if cut == 1 {
+        return "/"
+    }
+    return path.slice(0, cut)
+}
+
+# ---------------------------------------------------------------------------
+# extension(path) -> string (pure)
+# The text after the last '.' in the basename; "" when there is none.
+# ".hidden" and "name." have no extension.
+# ---------------------------------------------------------------------------
+pub fn extension(path) {
+    let base = basename(path)
+    if typeof(base) != "string" {
+        return base
+    }
+    let dot = -1
+    let i = 0
+    while i < base.length() {
+        let c = ord(base.slice(i, i + 1))
+        if c == 46 {
+            dot = i
+        }
+        i += 1
+    }
+    if dot <= 0 {
+        return ""
+    }
+    if dot >= base.length() - 1 {
+        return ""
+    }
+    return base.slice(dot + 1, base.length())
+}
+
+# ---------------------------------------------------------------------------
+# Terminal string builders (pure; the module never prints, callers echo)
+# ---------------------------------------------------------------------------
+pub fn color(text, color_name) {
+    if typeof(text) != "string" {
+        return { ok: false, error: "color: text must be a string, got " + typeof(text), code: "SHELL008", operation: "color", hint: "pass the text and a color name" }
+    }
+    if typeof(color_name) != "string" {
+        return { ok: false, error: "color: color must be a string, got " + typeof(color_name), code: "SHELL008", operation: "color", hint: "known colors: black red green yellow blue magenta cyan white bold dim underline" }
+    }
+    let codes = {
+        black: "30",
+        red: "31",
+        green: "32",
+        yellow: "33",
+        blue: "34",
+        magenta: "35",
+        cyan: "36",
+        white: "37",
+        default: "39",
+        bold: "1",
+        dim: "2",
+        italic: "3",
+        underline: "4",
+        reverse: "7"
+    }
+    let sgr = codes[color_name]
+    if sgr == null {
+        return { ok: false, error: "color: unknown color '" + color_name + "'", code: "SHELL008", operation: "color", hint: "known colors: black red green yellow blue magenta cyan white bold dim italic underline reverse" }
+    }
+    return "\033[" + sgr + "m" + text + "\033[0m"
+}
+
+pub fn clear() {
+    return "\033[2J\033[H"
+}
+
+pub fn color_codes() {
+    return {
+        black: "30",
+        red: "31",
+        green: "32",
+        yellow: "33",
+        blue: "34",
+        magenta: "35",
+        cyan: "36",
+        white: "37",
+        default: "39",
+        bold: "1",
+        dim: "2",
+        italic: "3",
+        underline: "4",
+        reverse: "7"
+    }
+}

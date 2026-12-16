@@ -1,0 +1,36 @@
+# deploy.mz - automation workflow example for the MZX binary module.
+#
+# Requires the binary module:  mz i github:crossberry-in/mz_shell
+# Run from inside a Git repository. Every command's result is a structured
+# map; a nonzero exit is reported (success:false), never thrown.
+
+import shell
+
+echo("== mz_shell deploy workflow ==")
+
+# 1. sequential tasks with explicit failure handling
+let pull = shell.exec("git pull --ff-only")
+echo("git pull: exit=" + string(pull.exit_code) + " success=" + string(pull.success))
+if pull.success != true {
+    echo("pull failed, stderr: " + pull.stderr)
+}
+
+# 2. run a build in a specific directory without changing the shell cwd
+let build = shell.exec_in(".", "mz build app.mz")
+echo("build:    exit=" + string(build.exit_code) + " duration=" + string(build.duration) + "ms")
+
+# 3. structured look at the repository state
+let status = shell.exec("git status --porcelain")
+if status.stdout != "" {
+    echo("working tree has changes:")
+    echo(status.stdout)
+}
+
+# 4. a timeout guards against a hung command
+let watchdog = shell.exec_timeout("sleep 30", 2)
+echo("watchdog: timed_out=" + string(watchdog.timed_out) + " (expected: true)")
+
+# 5. results are structured: inspect what came back
+echo("result fields: exit_code=" + string(build.exit_code) +
+     " timed_out=" + string(build.timed_out))
+echo("== deploy complete ==")

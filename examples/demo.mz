@@ -1,0 +1,32 @@
+import shell
+
+echo("== mz_shell demo (pure functions; no OS access needed) ==")
+
+echo("version:   " + shell.version())
+echo("")
+
+# error codes are stable and documented
+let codes = shell.error_codes()
+echo("error codes: " + string(codes.len()))
+let c1 = shell.error("SHELL001")
+echo("SHELL001 -> " + c1.description)
+echo("")
+
+# pure path helpers (identical behavior in the binary module)
+echo("basename:  " + shell.basename("/home/mozhi/app.mz"))
+echo("dirname:   " + shell.dirname("/home/mozhi/app.mz"))
+echo("extension: " + shell.extension("archive.tar.gz"))
+echo("")
+
+# terminal string builders (the module never prints; callers echo)
+echo(shell.color("this is green", "green"))
+echo(shell.color("and this is bold", "bold"))
+echo("clear escape: " + shell.clear())
+echo("")
+
+# OS-bound functions fail closed with guidance in a source install
+let result = shell.exec("git status")
+echo("exec ok:   " + string(result.ok))
+echo("exec code: " + result.code)
+echo("exec hint: " + result.hint)
+echo("== demo complete ==")

@@ -1,0 +1,56 @@
+import shell
+
+# ---------------------------------------------------------------------------
+# Pure functions (work in the source package AND the MZX binary module)
+# ---------------------------------------------------------------------------
+let v = shell.version()
+assert_eq(typeof(v), "string", "version returns a string")
+
+let codes = shell.error_codes()
+assert_eq(codes.len(), 12, "error_codes declares all 12 stable codes")
+assert_eq(codes["SHELL001"], "command not found", "SHELL001 is command not found")
+assert_eq(codes["SHELL012"], "security policy violation", "SHELL012 is the policy code")
+
+assert_eq(shell.error("SHELL003").description, "file not found", "error() looks up SHELL003")
+assert_eq(shell.error("SHELL999").ok, false, "error() rejects unknown codes")
+assert_eq(shell.error(7).ok, false, "error() rejects non-string codes")
+
+# path helpers
+assert_eq(shell.basename("/a/b/c.txt"), "c.txt", "basename takes the last component")
+assert_eq(shell.basename("/a/b/"), "b", "basename ignores trailing slashes")
+assert_eq(shell.basename("/"), "/", "basename of / is /")
+assert_eq(shell.dirname("/a/b/c.txt"), "/a/b", "dirname drops the last component")
+assert_eq(shell.dirname("file"), ".", "dirname of a bare name is .")
+assert_eq(shell.dirname("/x"), "/", "dirname of /x is /")
+assert_eq(shell.extension("archive.tar.gz"), "gz", "extension finds the last dot")
+assert_eq(shell.extension("/a/.hidden"), "", "dotfiles have no extension")
+assert_eq(shell.extension("noext"), "", "no extension returns empty")
+assert_eq(shell.basename(5).ok, false, "basename rejects non-strings")
+
+# terminal builders
+assert_eq(shell.color("hi", "red"), "\033[31mhi\033[0m", "color wraps with ANSI codes")
+assert_eq(shell.color("hi", "bold"), "\033[1mhi\033[0m", "bold is SGR 1")
+assert_eq(shell.color("hi", "chartreuse").ok, false, "color rejects unknown names")
+assert_eq(shell.clear(), "\033[2J\033[H", "clear is 2J + home")
+assert_eq(shell.color_codes()["green"], "32", "color_codes exposes the table")
+
+# ---------------------------------------------------------------------------
+# OS-bound functions fail closed in a source install (SHELL009 + guidance)
+# ---------------------------------------------------------------------------
+let r = shell.exec("git status")
+assert_eq(r.ok, false, "exec fails closed without the binary module")
+assert_eq(r.code, "SHELL009", "exec reports SHELL009")
+assert_eq(r.operation, "exec", "exec names the operation")
+assert(r.hint != null, "exec includes a recovery hint")
+
+assert_eq(shell.exec_timeout("x", "y").code, "SHELL008", "exec_timeout validates types first")
+assert_eq(shell.exec_in(1, "x").code, "SHELL008", "exec_in validates types first")
+assert_eq(shell.exec_args("echo", "notarray").code, "SHELL008", "exec_args validates types first")
+assert_eq(shell.read(42).code, "SHELL008", "read validates types first")
+assert_eq(shell.write("a.txt", 7).code, "SHELL008", "write validates types first")
+assert_eq(shell.list(true).code, "SHELL008", "list validates types first")
+
+assert(shell.shell_available() == false, "shell_available is false in a source install")
+assert(shell.command_exists("git") == false, "command_exists is false in a source install")
+
+echo("shell.mz: all source-package tests passed")

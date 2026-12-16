@@ -1,0 +1,455 @@
+{
+  "name": "mz-shell",
+  "version": "0.1.0",
+  "module": "shell",
+  "exports": [
+    {
+      "name": "version",
+      "arity": 0
+    },
+    {
+      "name": "exec",
+      "arity": 1
+    },
+    {
+      "name": "exec_timeout",
+      "arity": 2
+    },
+    {
+      "name": "exec_in",
+      "arity": 2
+    },
+    {
+      "name": "exec_args",
+      "arity": 2
+    },
+    {
+      "name": "shell_available",
+      "arity": 0
+    },
+    {
+      "name": "shell_type",
+      "arity": 0
+    },
+    {
+      "name": "login_shell",
+      "arity": 0
+    },
+    {
+      "name": "command_exists",
+      "arity": 1
+    },
+    {
+      "name": "which",
+      "arity": 1
+    },
+    {
+      "name": "set_policy",
+      "arity": 1
+    },
+    {
+      "name": "get_policy",
+      "arity": 0
+    },
+    {
+      "name": "set_allowlist",
+      "arity": 1
+    },
+    {
+      "name": "read",
+      "arity": 1
+    },
+    {
+      "name": "write",
+      "arity": 2
+    },
+    {
+      "name": "append",
+      "arity": 2
+    },
+    {
+      "name": "remove",
+      "arity": 1
+    },
+    {
+      "name": "copy",
+      "arity": 2
+    },
+    {
+      "name": "move",
+      "arity": 2
+    },
+    {
+      "name": "rename",
+      "arity": 2
+    },
+    {
+      "name": "exists",
+      "arity": 1
+    },
+    {
+      "name": "is_file",
+      "arity": 1
+    },
+    {
+      "name": "is_dir",
+      "arity": 1
+    },
+    {
+      "name": "mkdir",
+      "arity": 1
+    },
+    {
+      "name": "mkdir_all",
+      "arity": 1
+    },
+    {
+      "name": "rmdir",
+      "arity": 1
+    },
+    {
+      "name": "list",
+      "arity": 1
+    },
+    {
+      "name": "find",
+      "arity": 2
+    },
+    {
+      "name": "walk",
+      "arity": 1
+    },
+    {
+      "name": "stat",
+      "arity": 1
+    },
+    {
+      "name": "realpath",
+      "arity": 1
+    },
+    {
+      "name": "file_size",
+      "arity": 1
+    },
+    {
+      "name": "extension",
+      "arity": 1
+    },
+    {
+      "name": "basename",
+      "arity": 1
+    },
+    {
+      "name": "dirname",
+      "arity": 1
+    },
+    {
+      "name": "replace",
+      "arity": 3
+    },
+    {
+      "name": "insert",
+      "arity": 3
+    },
+    {
+      "name": "delete_lines",
+      "arity": 3
+    },
+    {
+      "name": "read_lines",
+      "arity": 1
+    },
+    {
+      "name": "write_lines",
+      "arity": 2
+    },
+    {
+      "name": "replace_line",
+      "arity": 3
+    },
+    {
+      "name": "append_line",
+      "arity": 2
+    },
+    {
+      "name": "prepend",
+      "arity": 2
+    },
+    {
+      "name": "truncate",
+      "arity": 2
+    },
+    {
+      "name": "patch",
+      "arity": 2
+    },
+    {
+      "name": "diff",
+      "arity": 2
+    },
+    {
+      "name": "backup",
+      "arity": 1
+    },
+    {
+      "name": "restore",
+      "arity": 2
+    },
+    {
+      "name": "pwd",
+      "arity": 0
+    },
+    {
+      "name": "cwd",
+      "arity": 0
+    },
+    {
+      "name": "chdir",
+      "arity": 1
+    },
+    {
+      "name": "home",
+      "arity": 0
+    },
+    {
+      "name": "temp_dir",
+      "arity": 0
+    },
+    {
+      "name": "list_dirs",
+      "arity": 1
+    },
+    {
+      "name": "tree",
+      "arity": 1
+    },
+    {
+      "name": "disk_usage",
+      "arity": 1
+    },
+    {
+      "name": "create_temp_file",
+      "arity": 0
+    },
+    {
+      "name": "create_temp_dir",
+      "arity": 0
+    },
+    {
+      "name": "env",
+      "arity": 1
+    },
+    {
+      "name": "env_all",
+      "arity": 0
+    },
+    {
+      "name": "env_set",
+      "arity": 2
+    },
+    {
+      "name": "env_remove",
+      "arity": 1
+    },
+    {
+      "name": "path",
+      "arity": 0
+    },
+    {
+      "name": "hostname",
+      "arity": 0
+    },
+    {
+      "name": "username",
+      "arity": 0
+    },
+    {
+      "name": "platform",
+      "arity": 0
+    },
+    {
+      "name": "arch",
+      "arity": 0
+    },
+    {
+      "name": "architecture",
+      "arity": 0
+    },
+    {
+      "name": "kernel",
+      "arity": 0
+    },
+    {
+      "name": "os_release",
+      "arity": 0
+    },
+    {
+      "name": "os_info",
+      "arity": 0
+    },
+    {
+      "name": "spawn",
+      "arity": 2
+    },
+    {
+      "name": "process_exists",
+      "arity": 1
+    },
+    {
+      "name": "terminate",
+      "arity": 1
+    },
+    {
+      "name": "kill",
+      "arity": 1
+    },
+    {
+      "name": "wait",
+      "arity": 1
+    },
+    {
+      "name": "poll",
+      "arity": 1
+    },
+    {
+      "name": "process_output",
+      "arity": 1
+    },
+    {
+      "name": "process_count",
+      "arity": 0
+    },
+    {
+      "name": "process_info",
+      "arity": 1
+    },
+    {
+      "name": "process_list",
+      "arity": 0
+    },
+    {
+      "name": "watch",
+      "arity": 1
+    },
+    {
+      "name": "watch_dir",
+      "arity": 1
+    },
+    {
+      "name": "watch_file",
+      "arity": 1
+    },
+    {
+      "name": "poll_watches",
+      "arity": 0
+    },
+    {
+      "name": "unwatch",
+      "arity": 1
+    },
+    {
+      "name": "grep",
+      "arity": 2
+    },
+    {
+      "name": "search",
+      "arity": 2
+    },
+    {
+      "name": "search_regex",
+      "arity": 2
+    },
+    {
+      "name": "count_matches",
+      "arity": 2
+    },
+    {
+      "name": "search_files",
+      "arity": 2
+    },
+    {
+      "name": "permissions",
+      "arity": 1
+    },
+    {
+      "name": "chmod",
+      "arity": 2
+    },
+    {
+      "name": "is_readable",
+      "arity": 1
+    },
+    {
+      "name": "is_writable",
+      "arity": 1
+    },
+    {
+      "name": "is_executable",
+      "arity": 1
+    },
+    {
+      "name": "owner",
+      "arity": 1
+    },
+    {
+      "name": "color",
+      "arity": 2
+    },
+    {
+      "name": "clear",
+      "arity": 0
+    },
+    {
+      "name": "cursor",
+      "arity": 1
+    },
+    {
+      "name": "progress",
+      "arity": 1
+    },
+    {
+      "name": "box",
+      "arity": 1
+    },
+    {
+      "name": "table",
+      "arity": 1
+    },
+    {
+      "name": "terminal_size",
+      "arity": 0
+    },
+    {
+      "name": "terminal_capabilities",
+      "arity": 0
+    },
+    {
+      "name": "cpu_info",
+      "arity": 0
+    },
+    {
+      "name": "memory_info",
+      "arity": 0
+    },
+    {
+      "name": "disk_info",
+      "arity": 0
+    },
+    {
+      "name": "uptime",
+      "arity": 0
+    },
+    {
+      "name": "load_average",
+      "arity": 0
+    },
+    {
+      "name": "system_info",
+      "arity": 0
+    },
+    {
+      "name": "battery_info",
+      "arity": 0
+    }
+  ]
+}

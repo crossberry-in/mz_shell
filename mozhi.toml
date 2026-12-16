@@ -1,0 +1,142 @@
+[package]
+name = "mz-shell"
+version = "0.1.0"
+description = "System access and shell automation for Mozhi: process execution, filesystem, editor, process manager, watcher, search, terminal UI and system info, delivered as an MZX binary module"
+authors = ["crossberry-in", "mozhi-cb"]
+license = "MIT"
+type = "library"
+# The module is installed, not compiled from source: `mz i github:crossberry-in/mz_shell`
+# resolves the release for the running platform and installs the verified
+# container plus this manifest and metadata.json. There is deliberately no
+# `main`/`entry` and no `[build]` section: this repository never compiles on the
+# user's machine and never falls back to source.
+[release]
+enabled = true
+format = "mzx"
+artifact = "mz-shell.mzx"        # default asset (single-artifact installers)
+install = "binary-only"
+exclude_source = true
+
+# Per-platform artifacts: `mz install` picks the entry for the running machine.
+# Each CI leg writes its own container.
+[release.platforms]
+linux-x86_64 = "mz-shell-linux-x86_64.mzx"
+linux-aarch64 = "mz-shell-linux-aarch64.mzx"
+
+[mzx]
+module = "shell"                # import-facing name: import shell
+abi = "1"                       # MZX ABI v1: mz_module_init + mz_value_free
+
+[mzx.exports]
+version = 0
+exec = 1
+exec_timeout = 2
+exec_in = 2
+exec_args = 2
+shell_available = 0
+shell_type = 0
+login_shell = 0
+command_exists = 1
+which = 1
+set_policy = 1
+get_policy = 0
+set_allowlist = 1
+read = 1
+write = 2
+append = 2
+remove = 1
+copy = 2
+move = 2
+rename = 2
+exists = 1
+is_file = 1
+is_dir = 1
+mkdir = 1
+mkdir_all = 1
+rmdir = 1
+list = 1
+find = 2
+walk = 1
+stat = 1
+realpath = 1
+file_size = 1
+extension = 1
+basename = 1
+dirname = 1
+replace = 3
+insert = 3
+delete_lines = 3
+read_lines = 1
+write_lines = 2
+replace_line = 3
+append_line = 2
+prepend = 2
+truncate = 2
+patch = 2
+diff = 2
+backup = 1
+restore = 2
+pwd = 0
+cwd = 0
+chdir = 1
+home = 0
+temp_dir = 0
+list_dirs = 1
+tree = 1
+disk_usage = 1
+create_temp_file = 0
+create_temp_dir = 0
+env = 1
+env_all = 0
+env_set = 2
+env_remove = 1
+path = 0
+hostname = 0
+username = 0
+platform = 0
+arch = 0
+architecture = 0
+kernel = 0
+os_release = 0
+os_info = 0
+spawn = 2
+process_exists = 1
+terminate = 1
+kill = 1
+wait = 1
+poll = 1
+process_output = 1
+process_count = 0
+process_info = 1
+process_list = 0
+watch = 1
+watch_dir = 1
+watch_file = 1
+poll_watches = 0
+unwatch = 1
+grep = 2
+search = 2
+search_regex = 2
+count_matches = 2
+search_files = 2
+permissions = 1
+chmod = 2
+is_readable = 1
+is_writable = 1
+is_executable = 1
+owner = 1
+color = 2
+clear = 0
+cursor = 1
+progress = 1
+box = 1
+table = 1
+terminal_size = 0
+terminal_capabilities = 0
+cpu_info = 0
+memory_info = 0
+disk_info = 0
+uptime = 0
+load_average = 0
+system_info = 0
+battery_info = 0

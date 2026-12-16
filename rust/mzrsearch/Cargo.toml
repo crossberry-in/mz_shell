@@ -1,0 +1,15 @@
+[package]
+name = "mzrsearch"
+version = "0.1.0"
+edition = "2021"
+description = "Fixed-string recursive content search backend for the mz_shell binary module (C ABI staticlib)"
+license = "MIT"
+
+[lib]
+name = "mzrsearch"
+crate-type = ["staticlib"]
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1

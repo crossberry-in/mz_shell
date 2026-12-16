@@ -1,0 +1,10 @@
+build/
+.pkg/
+testtmp_*/
+mozhi.lock
+pkg.json
+__pycache__/
+rust/mzrsearch/target/
+*.mzx
+*.mzx.sha256
+release-manifest*.json
