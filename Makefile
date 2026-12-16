@@ -75,7 +75,7 @@ $(BUILD)/search.o: src/search/search.cpp include/mz_shell.h sdk/include/mzx_abi.
 $(BUILD)/watcher.o: src/watcher/watcher.cpp include/mz_shell.h sdk/include/mzx_abi.h | $(BUILD)
 	$(CXX) $(CXXFLAGS) -fPIC $(INCLUDES) -c $< -o $@
 
-$(RUST_LIB): rust/mzrsearch/Cargo.toml rust/mzrsearch/src/lib.rs rust/mzrsearch/include/mzrsearch.h
+$(RUST_LIB): rust/mzrsearch/Cargo.toml rust/mzrsearch/src/lib.rs rust/mzrsearch/include/mzrsearch.h | $(BUILD)
 	cd rust/mzrsearch && cargo build --release
 	cp rust/mzrsearch/target/release/libmzrsearch.a $(RUST_LIB)
 
